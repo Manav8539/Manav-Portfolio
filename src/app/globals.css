@@ -1,0 +1,15 @@
+@import "tailwindcss";
+:root { --bg:#101828; --card:#263449; --fg:#F4F1EA; --mute:#AAB5C5; --mint:#55D6C2; color-scheme:dark; }
+:root[data-theme="light"] { --bg:#F7F6F2; --card:#FFFFFF; --fg:#101828; --mute:#475467; --mint:#0F766E; color-scheme:light; }
+@theme inline { --color-bg:var(--bg); --color-card:var(--card); --color-fg:var(--fg); --color-mute:var(--mute); --color-mint:var(--mint); --color-brand:#6C63FF; }
+html { scroll-padding-top:5rem; }
+body { background:var(--bg); color:var(--fg); font-family:'Source Sans 3',sans-serif; }
+h1,h2,h3 { font-family:'Bricolage Grotesque',sans-serif; }
+@layer components {
+  .shell { @apply mx-auto max-w-6xl px-5; }
+  .btn { @apply inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-3 font-semibold text-white transition hover:brightness-110; }
+  .btn-line { @apply inline-flex items-center gap-2 rounded-lg border border-mute/30 px-5 py-3 font-semibold transition-colors hover:border-mint hover:text-mint; }
+  .link { @apply inline-flex items-center gap-2 underline-offset-8 transition-colors hover:text-mint hover:underline; }
+  .box { @apply rounded-2xl border border-mute/20 bg-card p-6; }
+  .field { @apply w-full rounded-lg border border-mute/30 bg-bg px-4 py-3; }
+}
